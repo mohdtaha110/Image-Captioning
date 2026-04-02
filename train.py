@@ -49,7 +49,7 @@ def train():
     criterion = nn.CrossEntropyLoss(ignore_index=dataset.vocab.stoi["<PAD>"])
     optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
-    # Only finetune the CNN
+
     for name, param in model.encoderCNN.inception.named_parameters():
         if "fc.weight" in name or "fc.bias" in name:
             param.requires_grad = True
