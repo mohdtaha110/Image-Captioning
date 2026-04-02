@@ -1,21 +1,14 @@
-import os  # when loading file paths
-import pandas as pd  # for lookup in annotation file
-import spacy  # for tokenizer
+import os  
+import pandas as pd  
+import spacy 
 import torch
-from torch.nn.utils.rnn import pad_sequence  # pad batch
+from torch.nn.utils.rnn import pad_sequence 
 from torch.utils.data import DataLoader, Dataset
-from PIL import Image  # Load img
+from PIL import Image  
 import torchvision.transforms as transforms
 
 
-# We want to convert text -> numerical values
-# 1. We need a Vocabulary mapping each word to a index
-# 2. We need to setup a Pytorch dataset to load the data
-# 3. Setup padding of every batch (all examples should be
-#    of same seq_len and setup dataloader)
-# Note that loading the image is very easy compared to the text!
 
-# Download with: python -m spacy download en
 spacy_eng = spacy.load("en_core_web_sm")
 
 
